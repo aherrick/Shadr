@@ -1,6 +1,8 @@
 # Shadr 💡
 
 [![Release](https://img.shields.io/github/v/release/aherrick/Shadr)](https://github.com/aherrick/Shadr/releases)
+[![Build](https://github.com/aherrick/Shadr/actions/workflows/build.yml/badge.svg)](https://github.com/aherrick/Shadr/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Control your screen brightness beyond what your monitor allows. Dim down for late-night work or brighten up when the sun's in your face.
 
