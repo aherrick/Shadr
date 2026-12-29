@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64">
+<title>Shadr</title>
+<linearGradient id="day" x2=".24" y2="1"><stop stop-color="#ffea25"/><stop offset="1" stop-color="#ff8200"/></linearGradient>
+<linearGradient id="night" x2=".22" y2="1"><stop stop-color="#8596ff"/><stop offset="1" stop-color="#521cee"/></linearGradient>
+<path stroke="#ffb000" fill="none" stroke-width="4.5" stroke-linecap="round" d="M3.5 22H9M7.5 6.5l4.2 4.1M7.5 37.5l4.2-4.1"/>
+<path fill="url(#day)" d="M34 2C22.4 2 13 11 13 22.4C13 35 24 37 24 44Q24 47 27 47H34Z"/>
+<path fill="url(#night)" d="M34 2C45.6 2 55 11 55 22.4C55 35 44 37 44 44Q44 47 41 47H34Z"/>
+<path fill="white" d="M44 11Q44.5 10 45 11C46.5 16 47 16.5 52 18Q53 18.5 52 19C47 20.5 46.5 21 45 26Q44.5 27 44 26C42.5 21 42 20.5 37 19Q36 18.5 37 18C42 16.5 42.5 16 44 11Z"/>
+<rect x="22" y="50" width="24" height="5" rx="2.5" fill="#6086ff"/>
+<rect x="26" y="58" width="16" height="5" rx="2.5" fill="#5068ed"/>
+</svg>

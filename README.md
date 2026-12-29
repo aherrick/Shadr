@@ -1,39 +1,40 @@
-# Shadr 💡
+<img src="assets/icon.svg" alt="Shadr's icon: a light bulb, half day and half night" width="96">
 
-[![Release](https://img.shields.io/github/v/release/aherrick/Shadr)](https://github.com/aherrick/Shadr/releases)
-[![Build](https://github.com/aherrick/Shadr/actions/workflows/build.yml/badge.svg)](https://github.com/aherrick/Shadr/actions/workflows/build.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+# Shadr
 
-Control your screen brightness beyond what your monitor allows. Dim down for late-night work or brighten up when the sun's in your face.
+[![Test](https://github.com/aherrick/Shadr/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/aherrick/Shadr/actions/workflows/test.yml)
 
-## Features ✨
+A Windows tray app that takes your screen's brightness beyond what the monitor allows: down to 25% for late-night work, or up to 150% when the sun's in your face.
 
-- 🎚️ Six brightness levels (25% → 150%)
-- 📌 System tray icon for quick access
-- 🔄 Auto-updates from GitHub
-- 🚀 Single executable, no runtime needed
-- ⚡ Lightweight and click-through overlay
+![The tray menu: the version, six levels from 25% to 150%, Start with Windows, Check for updates and Exit](assets/menu.png)
 
-## Quick Start 🚀
+## Install
 
-1. Grab the latest `Shadr.exe` from [releases](https://github.com/aherrick/Shadr/releases/latest)
-2. Run it (optional: drop it in Startup for auto-launch)
-3. Adjust brightness from the system tray
+You need Windows 10 or later.
 
-## How to Use 🎯
+1. Get the installer from the [latest release](https://github.com/aherrick/Shadr/releases/latest): `win-x64` for most PCs, `win-arm64` for ARM ones. Windows may warn that it isn't signed: choose **More info**, then **Run anyway**.
+2. Shadr starts in the tray, by the clock. If you don't see its light bulb there, click the **^** arrow.
+3. Right-click the light bulb and pick a level. Double-click it to go back to 100%.
 
-Right-click the system tray icon to:
-- Pick a brightness level (25%, 50%, 75%, 100%, 125%, 150%)
-- Check for updates
-- View the GitHub page
-- Exit
+The menu also starts Shadr with Windows and updates it: **Check for updates** gets the newest release and restarts the app.
 
-Double-click to reset to 100%.
+## Good to know
 
-## Requirements
+- Shadr starts at 100%, and puts the screen back to normal when you exit it.
+- Below 100%, a see-through black window covers your main display. Clicks go straight through it.
+- Above 100%, the picture gets brighter rather than the monitor's light, so the lightest parts turn white.
+- While the screen is dimmed, Windows may hold back notifications, as it takes that window for a full-screen app. To get them anyway, open **Settings > System > Notifications > Turn on do not disturb automatically** and clear **When using an app in full-screen mode**.
 
-- Windows 10 or later
+## Build and release
 
-## License & Contributing
+You need the .NET 11 SDK (`winget install Microsoft.DotNet.SDK.11`).
 
-Open source—use, modify, and contribute freely!
+```powershell
+dotnet run --project Shadr
+```
+
+Exit an installed copy first, as only one runs at a time.
+
+To release, push to `main`, then run the **Release** workflow in the Actions tab. It publishes the installers to a GitHub release, where installed copies find their update.
+
+Licensed under the [MIT License](LICENSE).

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16">
+<title>Shadr</title>
+<linearGradient id="b"><stop offset="50%" stop-color="#ffbf0a"/><stop offset="50%" stop-color="#7753ff"/></linearGradient>
+<path fill="url(#b)" d="M9 0C5.7 0 3 2.5 3 5.7C3 9 6 9.4 6 12H12C12 9.4 15 9 15 5.7C15 2.5 12.3 0 9 0Z"/>
+<path fill="#fff" d="M11.8 2L12.6 4 14.4 4.8 12.6 5.6 11.8 7.6 11 5.6 9.2 4.8 11 4Z"/>
+<path fill="none" stroke="#ffae00" stroke-linecap="round" stroke-width="1.5" d="M.8 5.7H1.7M1.7 1.4L2.6 2.3M1.7 10L2.6 9.1"/>
+<path fill="#5784ff" d="M5.5 13H12.5Q13 15 11 15L10.5 16H7.5L7 15Q5 15 5.5 13"/>
+</svg>
