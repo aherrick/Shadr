@@ -17,7 +17,6 @@ sealed class Tray : ApplicationContext
     // Updates an installed copy, only when the user asks. It reads only the newest release, through GitHub's link to it.
     // Velopack's own GitHub source reads the 10 newest.
     readonly UpdateManager updates = new(new SimpleWebSource($"{Repository}/releases/latest/download/"));
-    readonly Brightness brightness = new();
     readonly Dictionary<int, ToolStripMenuItem> levels = [];
     readonly NotifyIcon icon;
 
@@ -42,7 +41,7 @@ sealed class Tray : ApplicationContext
         update.Click += async (_, _) => await Update(update);
         menu.Items.Add(update);
         menu.Items.Add("Exit", null, (_, _) => ExitThread());
-        Set(100);
+        levels[100].Checked = true;
 
         icon = new NotifyIcon { Icon = AppIcon(), Text = name, ContextMenuStrip = menu, Visible = true };
         icon.DoubleClick += (_, _) => Set(100);
@@ -50,7 +49,11 @@ sealed class Tray : ApplicationContext
 
     void Set(int percent)
     {
-        brightness.Set(percent);
+        if (!Brightness.Set(percent))
+        {
+            Say("Windows didn't let Shadr change the brightness. Only one app at a time can change the screen's colors, so another one may be doing that now, such as Magnifier or f.lux.", MessageBoxIcon.Warning);
+            return;
+        }
         foreach (var (level, item) in levels)
         {
             item.Checked = level == percent;
@@ -116,8 +119,8 @@ sealed class Tray : ApplicationContext
 
     protected override void ExitThreadCore()
     {
+        Brightness.Set(100);
         icon.Dispose();
-        brightness.Dispose();
         base.ExitThreadCore();
     }
 

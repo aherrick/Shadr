@@ -10,7 +10,7 @@ A Windows tray app that takes your screen's brightness beyond what the monitor a
 
 ## Install
 
-You need Windows 10 or later.
+You need Windows 10 or later, and nothing else: the installer brings its own .NET.
 
 1. Get the installer from the [latest release](https://github.com/aherrick/Shadr/releases/latest): `win-x64` for most PCs, `win-arm64` for ARM ones. Windows may warn that it isn't signed: choose **More info**, then **Run anyway**.
 2. Shadr starts in the tray, by the clock. If you don't see its light bulb there, click the **^** arrow.
@@ -21,13 +21,12 @@ The menu also starts Shadr with Windows and updates it: **Check for updates** ge
 ## Good to know
 
 - Shadr starts at 100%, and puts the screen back to normal when you exit it.
-- Below 100%, a see-through black window covers your main display. Clicks go straight through it.
-- Above 100%, the picture gets brighter rather than the monitor's light, so the lightest parts turn white.
-- While the screen is dimmed, Windows may hold back notifications, as it takes that window for a full-screen app. To get them anyway, open **Settings > System > Notifications > Turn on do not disturb automatically** and clear **When using an app in full-screen mode**.
+- It changes the picture on every display, not the monitors' own light. So above 100%, the lightest parts turn white.
+- Windows lets only one app at a time change the screen's colors. While another one does, such as Magnifier or f.lux, Shadr can't, and tells you so.
 
 ## Build and release
 
-You need the .NET 11 SDK (`winget install Microsoft.DotNet.SDK.11`).
+To build it yourself, you need the .NET 11 SDK (`winget install Microsoft.DotNet.SDK.11`).
 
 ```powershell
 dotnet run --project Shadr
